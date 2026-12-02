@@ -79,6 +79,20 @@ class ExternalSkillTests(unittest.TestCase):
         self.assertEqual([hidden], imports.load_manifest(self.write_manifest([hidden]), self.canonical))
         self.assertEqual([], imports.load_manifest(self.write_manifest([]), self.canonical))
 
+    def test_manifest_allows_different_sources_for_disjoint_tools(self) -> None:
+        claude = {
+            **self.entry,
+            "path": ".claude/skills/sample",
+            "tools": ["claude"],
+            "rename_from": "upstream-sample",
+            "license_files": ["LICENSE", "NOTICE.md"],
+        }
+        entries = [self.entry, claude]
+        self.assertEqual(entries, imports.load_manifest(self.write_manifest(entries), self.canonical))
+        with self.assertRaisesRegex(imports.ImportError, "Duplicate external skill destination"):
+            overlapping = {**claude, "tools": ["codex", "claude"]}
+            imports.load_manifest(self.write_manifest([self.entry, overlapping]), self.canonical)
+
     def test_manifest_rejects_unsafe_or_unknown_fields_before_destination_changes(self) -> None:
         invalid = [
             ("name", "../elsewhere"), ("name", "CON"), ("name", "trailing."),
@@ -89,6 +103,8 @@ class ExternalSkillTests(unittest.TestCase):
             ("repo", "file:///tmp/skills"), ("repo", "https://github.com/example/skills.git?token=secret"),
             ("tools", ["unknown"]), ("tools", ["codex", "codex"]),
             ("tools", [1]), ("unknown", "value"),
+            ("rename_from", "../outside"), ("license_files", [".git/config"]),
+            ("license_files", ["LICENSE", "license"]), ("license_files", "LICENSE"),
         ]
         for key, value in invalid:
             with self.subTest(key=key, value=value):
@@ -272,6 +288,39 @@ class ExternalSkillTests(unittest.TestCase):
             self.assertEqual(1, sync.main())
         build.assert_not_called()
         local.assert_not_called()
+
+    def test_fetch_applies_opt_in_name_and_license_files(self) -> None:
+        staging = self.root / "fetch"
+        repository = staging / "repository"
+        source = repository / self.entry["path"]
+        (source / "agents").mkdir(parents=True)
+        (repository / ".git").mkdir()
+        skill_file = source / "SKILL.md"
+        original = b"---\r\nname: 'upstream-sample' # comment\r\n---\r\nname: upstream-sample\r\n"
+        skill_file.write_bytes(original)
+        prompt_file = source / "agents" / "openai.yaml"
+        prompt_file.write_bytes(b'default_prompt: "Use $upstream-sample, then $upstream-sample-extra."\n')
+        (repository / "LICENSE").write_bytes(b"License text\n")
+        (repository / "NOTICE.md").write_bytes(b"Attribution\n")
+        entry = {**self.entry, "rename_from": "upstream-sample", "license_files": ["LICENSE", "NOTICE.md"]}
+
+        with mock.patch.object(imports.subprocess, "run"):
+            self.assertEqual(source, imports.fetch_skill(entry, staging))
+
+        self.assertEqual(
+            b'---\r\nname: "sample" # comment\r\n---\r\nname: upstream-sample\r\n',
+            skill_file.read_bytes(),
+        )
+        self.assertEqual(b'default_prompt: "Use $sample, then $upstream-sample-extra."\n', prompt_file.read_bytes())
+        self.assertEqual(b"License text\n", (source / "LICENSE").read_bytes())
+        self.assertEqual(b"Attribution\n", (source / "NOTICE.md").read_bytes())
+
+    def test_rename_rejects_an_unexpected_upstream_name(self) -> None:
+        skill_file = self.source / "SKILL.md"
+        original = skill_file.read_bytes()
+        with self.assertRaisesRegex(imports.ImportError, "expected name upstream-sample"):
+            imports.rename_skill(self.source, "upstream-sample", "renamed-sample")
+        self.assertEqual(original, skill_file.read_bytes())
 
     def test_real_git_fetch_is_pinned_and_isolates_user_configuration(self) -> None:
         repository = self.root / "upstream"

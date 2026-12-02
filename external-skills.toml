@@ -76,7 +76,7 @@ revision = "7801d061243d7b753bad0e0b3c057cd250b11755"
 tools = ["codex"]
 
 # --- Leonxlnx/taste-skill ---
-# The pinned revision supplies the gpt-taste variant.
+# The older pin supplies the gpt-taste variant.
 
 [[skills]]
 name = "gpt-taste"
@@ -85,6 +85,47 @@ repo = "https://github.com/Leonxlnx/taste-skill.git"
 path = "skills/gpt-tasteskill"
 revision = "f6831c5df8ad546c2567535442f1691a823868e3"
 tools = ["codex"]
+
+[[skills]]
+name = "design-taste-frontend"
+# Design websites with one visual system and check the result in a browser.
+repo = "https://github.com/Leonxlnx/taste-skill.git"
+path = "skills/taste-skill"
+revision = "952435f63acece7d2fcb4b4d3c1786c1c43603e0"
+tools = ["codex", "claude"]
+license_files = ["LICENSE"]
+
+# --- heydamir/unslop ---
+
+[[skills]]
+name = "unslop-ui"
+# Audit and polish an existing interface. The local name avoids a clash with Cursor's writing skill.
+repo = "https://github.com/heydamir/unslop.git"
+path = "skills/unslop"
+revision = "620163eedb3529d9cd23a3994ed8d287d06f760d"
+tools = ["codex", "claude"]
+rename_from = "unslop"
+license_files = ["LICENSE"]
+
+# --- pbakaus/impeccable ---
+
+[[skills]]
+name = "impeccable"
+# Design, critique, and refine frontend interfaces and design systems.
+repo = "https://github.com/pbakaus/impeccable.git"
+path = ".agents/skills/impeccable"
+revision = "4832897cc8393c2000e5f0c6d92b85bb1cd7940a"
+tools = ["codex"]
+license_files = ["LICENSE", "NOTICE.md"]
+
+[[skills]]
+name = "impeccable"
+# Design, critique, and refine frontend interfaces and design systems.
+repo = "https://github.com/pbakaus/impeccable.git"
+path = ".claude/skills/impeccable"
+revision = "4832897cc8393c2000e5f0c6d92b85bb1cd7940a"
+tools = ["claude"]
+license_files = ["LICENSE", "NOTICE.md"]
 
 # --- anthropics/skills ---
 

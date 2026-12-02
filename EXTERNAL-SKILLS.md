@@ -14,11 +14,13 @@ The manifest uses `version = 1`. Each `[[skills]]` block contains the following 
 
 | Field | Value |
 | --- | --- |
-| `name` | Destination directory name. Use a portable name distinct from other entries and names in `src/skills/`. |
+| `name` | Portable destination directory name. Use one entry per name and tool. Names in `src/skills/` are reserved. |
 | `repo` | Public GitHub HTTPS repository URL ending in `.git`. |
 | `path` | Repository-relative directory containing `SKILL.md`. Use `.` for the repo root. |
 | `revision` | Full lowercase 40-character Git commit SHA. Sync fetches this commit on every import. |
 | `tools` | One or more distinct compatible targets from `codex` and `claude`. |
+| `rename_from` | Optional original name from `SKILL.md`. Use it to change the skill's invocation name to the destination name. Sync updates the name declaration and matching Codex prompt references. |
+| `license_files` | Optional list of license and notice filenames from the repository root. Sync copies them beside `SKILL.md`. |
 
 Replace the example values with those from the reviewed source.
 
@@ -34,12 +36,12 @@ tools = ["codex", "claude"]
 
 ## How sync uses the manifest
 
-The importer selects entries whose `tools` include the requested agent. It copies each skill directory and its bundled files at the pinned revision. Codex and Claude Code use user-level skill directories. The preview checks the selection and destination ownership locally.
+The importer selects entries whose `tools` include the requested agent. Add separate entries with the same name when Codex and Claude Code need different upstream directories. It copies each skill directory and its bundled files at the pinned revision. Codex and Claude Code use user-level skill directories. The preview checks the selection and destination ownership locally.
 
 ## Exclude an import
 
-- **Exclude one skill from all syncs.** Remove or comment out its entire `[[skills]]` block. If the manifest becomes empty, keep `version = 1` and set `skills = []`.
-- **Exclude a skill for one agent.** Remove that agent from the entry's `tools` array. Remove the block if there are no compatible targets left.
+- **Exclude one skill from all syncs.** Remove or comment out every `[[skills]]` block with that name. If the manifest becomes empty, keep `version = 1` and set `skills = []`.
+- **Exclude a skill for one agent.** Find the entry for that name and agent, then remove the agent from `tools`. Remove the block if its `tools` array is empty.
 
 Exclusions take effect on future syncs. Use the removal steps below to remove an installed copy as well.
 

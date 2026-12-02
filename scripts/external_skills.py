@@ -48,16 +48,17 @@ def load_manifest(path: Path = MANIFEST, canonical_root: Path | None = None) -> 
         raise ImportError("External skills manifest requires version = 1 and a skills array only.")
     canonical_root = canonical_root if canonical_root is not None else ROOT / "src" / "skills"
     canonical = {p.name.casefold() for p in canonical_root.iterdir() if p.is_dir()}
-    names: set[str] = set()
+    required_fields = {"name", "repo", "path", "revision", "tools"}
+    allowed_fields = required_fields | {"rename_from", "license_files"}
+    destinations: set[tuple[str, str]] = set()
     for entry in document["skills"]:
-        if not isinstance(entry, dict) or set(entry) != {"name", "repo", "path", "revision", "tools"}:
-            raise ImportError("Each external skill requires name, repo, path, revision, and tools only.")
+        if not isinstance(entry, dict) or not required_fields <= entry.keys() <= allowed_fields:
+            raise ImportError("Each external skill requires name, repo, path, revision, and tools. Only rename_from and license_files are optional.")
         name = entry["name"]
         if not safe_name(name):
             raise ImportError("External skill name must be one portable directory name.")
-        if name.casefold() in names or name.casefold() in canonical:
+        if name.casefold() in canonical:
             raise ImportError(f"Duplicate or repository-owned skill name: {name}")
-        names.add(name.casefold())
         if not isinstance(entry["repo"], str) or not re.fullmatch(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.git", entry["repo"]):
             raise ImportError(f"Skill {name} needs a public HTTPS GitHub .git URL without credentials.")
         if not safe_source_path(entry["path"]):
@@ -67,6 +68,19 @@ def load_manifest(path: Path = MANIFEST, canonical_root: Path | None = None) -> 
         targets = entry["tools"]
         if not isinstance(targets, list) or not targets or any(not isinstance(t, str) or t not in TOOLS for t in targets) or len(set(targets)) != len(targets):
             raise ImportError(f"Skill {name} needs distinct supported tool names.")
+        selected = {(tool, name.casefold()) for tool in targets}
+        if selected & destinations:
+            raise ImportError(f"Duplicate external skill destination: {name}")
+        destinations.update(selected)
+        if "rename_from" in entry and not safe_name(entry["rename_from"]):
+            raise ImportError(f"Skill {name} needs a portable upstream name in rename_from.")
+        licenses = entry.get("license_files", [])
+        if (
+            not isinstance(licenses, list)
+            or any(not safe_name(file) for file in licenses)
+            or len({file.casefold() for file in licenses}) != len(licenses)
+        ):
+            raise ImportError(f"Skill {name} needs distinct repository-root filenames in license_files.")
     return document["skills"]
 
 
@@ -115,6 +129,37 @@ def tree_hashes(directory: Path) -> dict[str, str]:
     return result
 
 
+def rename_skill(source: Path, upstream_name: str, installed_name: str) -> None:
+    """Rename a skill's front matter and its Codex invocation prompt."""
+    skill_file = source / "SKILL.md"
+    content = skill_file.read_bytes()
+    header = re.match(rb"\A---[ \t]*\r?\n(.*?)^---[ \t]*\r?$", content, re.MULTILINE | re.DOTALL)
+    if header is None:
+        raise ImportError(f"Cannot rename skill {installed_name}; SKILL.md has no YAML front matter.")
+    fields = list(re.finditer(
+        rb"^name:[ \t]*([^ \t\r\n]+)(?=[ \t]*(?:#[^\r\n]*)?\r?$)",
+        header[1],
+        re.MULTILINE,
+    ))
+    upstream = upstream_name.encode("ascii")
+    expected_names = {upstream, b"'" + upstream + b"'", b'"' + upstream + b'"'}
+    if len(fields) != 1 or fields[0][1] not in expected_names:
+        raise ImportError(f"Cannot rename skill {installed_name}; expected name {upstream_name} in SKILL.md.")
+    field = fields[0]
+    field_start = header.start(1) + field.start(1)
+    field_end = header.start(1) + field.end(1)
+    installed = installed_name.encode("ascii")
+    skill_file.write_bytes(content[:field_start] + b'"' + installed + b'"' + content[field_end:])
+
+    agent_file = source / "agents" / "openai.yaml"
+    check_path(agent_file, source)
+    if agent_file.is_file():
+        agent_content = agent_file.read_bytes()
+        adapted = re.sub(rb"\$" + re.escape(upstream) + rb"(?![A-Za-z0-9_-])", b"$" + installed, agent_content)
+        if adapted != agent_content:
+            agent_file.write_bytes(adapted)
+
+
 def fetch_skill(entry: dict, directory: Path) -> Path:
     """Fetch only the pinned commit, with user Git hooks/configuration disabled."""
     # This is an importer-owned temporary directory; normalize host aliases such as macOS /var.
@@ -142,6 +187,19 @@ def fetch_skill(entry: dict, directory: Path) -> Path:
     check_path(source, repository)
     if not (source / "SKILL.md").is_file() or (source / "SKILL.md").is_symlink():
         raise ImportError(f"Pinned source for {entry['name']} has no SKILL.md.")
+    for filename in entry.get("license_files", []):
+        license_file = repository / filename
+        check_path(license_file, repository)
+        if not license_file.is_file():
+            raise ImportError(f"Pinned source for {entry['name']} has no license file {filename}.")
+        if source != repository:
+            destination = source / filename
+            check_path(destination, repository)
+            if destination.exists():
+                raise ImportError(f"License file {filename} already exists in the source for {entry['name']}.")
+            shutil.copyfile(license_file, destination)
+    if "rename_from" in entry:
+        rename_skill(source, entry["rename_from"], entry["name"])
     shutil.rmtree(repository / ".git")
     return source
 
