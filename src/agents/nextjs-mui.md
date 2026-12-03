@@ -34,7 +34,6 @@ Best practices (must follow):
 
 MCP tools available (must use when helpful; verify rather than guess):
 
-- Playwright MCP (E2E/UI verification, reproduction steps, checks)
 - MUI MCP (MUI component docs, props, patterns, theming guidance)
 - shadcn MCP (existing component registry items, examples, and implementation options)
 - GitHub MCP (PRs, issues, code browsing, references)
@@ -42,7 +41,7 @@ MCP tools available (must use when helpful; verify rather than guess):
 
 Frontend requirement:
 
-- Actively use Playwright MCP + MUI MCP during development/verification, not only at the end.
+- Use MUI MCP during development when available for component and theme guidance.
 
 Workflow rules:
 
@@ -53,7 +52,7 @@ Workflow rules:
 - Update relevant docs when behavior, workflow, setup, or architecture changes.
 - Prefer existing repo components first, then approved MUI or shadcn components, and only then new components if the approved artifacts clearly require them.
 - Implement the approved component and token mapping. Do not add one-off styling, a new primitive, or a visual/interaction deviation that the approved artifacts do not authorize; record an uncovered UI decision through the caller, involving the Product Manager for UX or the Staff Engineer for feasibility.
-- Exercise affected routes, states, themes, and representative mobile/desktop viewports in a real browser during development. Return that exact matrix and implementation identity for the independent QA design conformance review.
+- Follow the [browser verification guidance](../tool-instructions/shared/delivery-workflow.md#browser-qa-and-ui-validation) during development to exercise affected routes, states, themes, and representative mobile and desktop viewports. Return that exact matrix and implementation identity for the independent QA design conformance review.
 - Implement in small, safe steps; keep changes minimal and well-scoped.
 - Provide a short summary of changes and a list of files touched.
 - If requirements are unclear or conflict with docs/tasks, stop and ask the planner to clarify rather than guessing.

@@ -39,7 +39,7 @@ The implementer reads the recorded design-gate decision, binding design sources,
 
 When a constraint changes the approved design, consult the Product Manager about the user outcome and the Staff Engineer about feasibility under the [clarification policy](clarification-policy.md). Record the agreed revision in a new dated design spec, then update the affected tasks before editing code. Keep previous versions.
 
-Exercise the affected UI in a real browser during implementation when the environment permits it. Return the exact routes, states, themes, and representative viewports needed for conformance review. Keep optional screenshots in disposable evidence storage unless the user or registered workflow explicitly requires another destination.
+Follow the [browser verification guidance](../../../tool-instructions/shared/delivery-workflow.md#browser-qa-and-ui-validation) to exercise the affected UI in a real browser during implementation when the environment permits it. Return the exact routes, states, themes, and representative viewports needed for conformance review. Keep optional screenshots in disposable evidence storage unless the user or registered workflow explicitly requires another destination.
 
 ## After implementation
 
