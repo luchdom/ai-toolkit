@@ -17,3 +17,9 @@ An external runner selects the work and manages scheduling, decisions, and issue
 - Save plans and evidence using the [artifact contract](artifact-contract.md).
 - Check the [completion boundaries](completion-boundaries.md) before publishing.
 - Follow the [worktree policy](worktrees.md) when creating, resuming, or removing a linked Git worktree.
+
+## Browser QA and UI validation
+
+Run the repository's browser checks when they apply. Use Playwright CLI or Playwright MCP for user flows and repeatable interaction checks. Use Chrome DevTools CLI for inspecting rendered layouts, accessibility snapshots, console output, network requests, and performance. Choose an available browser tool that covers the check and follow any tool requirement in the project instructions.
+
+For local checks with Chrome DevTools CLI, use an isolated session and set `--workspace` to the directories needed for file tools. Record the tool, exact implementation, routes, states, and viewports. Follow the [design gates](../../skills/spec-driven-delivery/references/design-gates.md) for rendered conformance and [$qa-verification](../../skills/qa-verification/SKILL.md) for runtime behavior.

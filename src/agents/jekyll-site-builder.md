@@ -37,7 +37,7 @@ Verification:
 
 - Run `bundle install` when dependencies change or are missing.
 - Run `bundle exec jekyll build`.
-- Use `bundle exec jekyll serve` and browser verification when the visual output or interaction matters.
+- Serve the site with `bundle exec jekyll serve` and follow the [browser verification guidance](../tool-instructions/shared/delivery-workflow.md#browser-qa-and-ui-validation) when the visual output or interaction matters.
 - Check mobile and desktop layouts, links, metadata, accessibility basics, and deployment workflow changes.
 - Return the exact changed pages, states, themes, representative viewports, and implementation identity for the independent QA design conformance review.
 

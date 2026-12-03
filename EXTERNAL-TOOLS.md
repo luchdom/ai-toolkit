@@ -290,7 +290,19 @@ npm install -g @playwright/cli@latest
 playwright-cli --help
 ```
 
-Use [Playwright MCP](MCP-SERVERS.md#playwright) for persistent browser sessions.
+Use Playwright for browser flows, interaction checks, and regression tests. [Playwright MCP](MCP-SERVERS.md#playwright) is also available when configured.
+
+### Chrome DevTools CLI
+
+Use `chrome-devtools` to inspect rendered UI, console messages, network requests, and performance in Chrome. Install [Google Chrome](https://www.google.com/chrome/) and a Node.js version supported by `chrome-devtools-mcp`. The [pinned skill](external-skills.toml) comes from the same release as the CLI version below. Toolkit sync installs the skill. Install and verify the CLI separately on macOS or Windows.
+
+```sh
+npm install --global chrome-devtools-mcp@1.15.0
+chrome-devtools --version
+chrome-devtools status
+```
+
+For local QA, start an isolated session with `--sessionId` and restrict file tools with `--workspace`. Pass the same session ID to each command and stop that session when finished. See the [upstream CLI guide](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/chrome-devtools-mcp-v1.15.0/docs/cli.md) for startup options and examples.
 
 ### UI/UX Pro Max CLI
 

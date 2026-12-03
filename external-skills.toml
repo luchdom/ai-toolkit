@@ -14,6 +14,16 @@
 # Normal toolkit sync includes the matching entries. Add --skip-external to scripts/sync.py to skip them for one run.
 version = 1
 
+# --- ChromeDevTools/chrome-devtools-mcp (v1.15.0) ---
+
+[[skills]]
+name = "chrome-devtools-cli"
+# Inspect and automate Chrome from the terminal.
+repo = "https://github.com/ChromeDevTools/chrome-devtools-mcp.git"
+path = "skills/chrome-devtools-cli"
+revision = "73a2583e5c78860e73e3ec23f30a75463643a307"
+tools = ["codex", "claude"]
+
 # --- blader/napkin ---
 
 [[skills]]

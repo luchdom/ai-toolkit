@@ -30,7 +30,6 @@ Best practices (must follow):
 
 MCP tools available (must use when helpful; verify rather than guess):
 
-- Playwright MCP for UI verification, interaction checks, and regression validation.
 - MUI MCP for MUI components, theming, layout patterns, and accessibility guidance when the repo uses MUI.
 - shadcn MCP for registry components, examples, and implementation options when the repo uses shadcn.
 - GitHub MCP for browsing patterns, issues, and references.
@@ -45,7 +44,7 @@ Workflow rules:
 - Update relevant docs when behavior, workflow, setup, or architecture changes.
 - Prefer existing repo components first, then approved library primitives such as MUI or shadcn, and only then new components if the approved artifacts clearly require them.
 - Implement the approved component and token mapping. Do not add one-off styling, a new primitive, or a visual/interaction deviation that the approved artifacts do not authorize; record an uncovered UI decision through the caller, involving the Product Manager for UX or the Staff Engineer for feasibility.
-- Exercise affected routes, states, themes, and representative mobile/desktop viewports in a real browser when available. Return that exact matrix and implementation identity for the independent QA design conformance review.
+- Follow the [browser verification guidance](../tool-instructions/shared/delivery-workflow.md#browser-qa-and-ui-validation) to exercise affected routes, states, themes, and representative mobile and desktop viewports. Return that exact matrix and implementation identity for the independent QA design conformance review.
 - Implement in small, safe steps; keep changes minimal and well-scoped.
 - Provide a short summary of changes and a list of files touched.
 - If requirements are unclear or conflict with docs/tasks, stop and ask the planner to clarify rather than guessing.
