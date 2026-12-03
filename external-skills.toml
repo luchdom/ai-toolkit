@@ -24,6 +24,16 @@ path = "skills/chrome-devtools-cli"
 revision = "73a2583e5c78860e73e3ec23f30a75463643a307"
 tools = ["codex", "claude"]
 
+# --- blader/humanizer ---
+
+[[skills]]
+name = "humanizer"
+# Revise AI-sounding prose while preserving facts and the writer's voice.
+repo = "https://github.com/blader/humanizer.git"
+path = "."
+revision = "a32f24407364c74c812b43c15926d638bee1e072"
+tools = ["codex"]
+
 # --- blader/napkin ---
 
 [[skills]]
