@@ -1,0 +1,4 @@
+interface:
+  display_name: "Art-directed site"
+  short_description: "Explore visual directions and prototype scroll transitions"
+  default_prompt: "Use $art-directed-site to show two visual directions for my site using my content and references."

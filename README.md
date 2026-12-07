@@ -20,6 +20,10 @@ An external runner can call an agent or pass one verified assignment to Goal to 
 
 Use [`$refine`](src/skills/refine/SKILL.md) to pressure-test a goal or decision before planning delivery. Use the [Twelve-Factor guide](docs/twelve-factor-for-agentic-development.md) for engineering decisions and review.
 
+## Art-directed sites
+
+Use [`$art-directed-site`](src/skills/art-directed-site/SKILL.md) to turn project content and design references into a scrollable desktop and mobile preview. For example, “Use our product photos and these two Awwwards references. Show two directions with our exact headline. Once I choose, prototype the transition into the product demo.”
+
 ## Build, validate, and install
 
 Follow [platform support](docs/platform-support.md) to choose a verified Python 3.11 or newer. The local validation command builds the adapters and runs the tests.
