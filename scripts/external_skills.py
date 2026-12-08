@@ -21,6 +21,9 @@ MANIFEST = ROOT / "external-skills.toml"
 TOOLS = {"codex", "claude"}
 RECEIPT = ".ai-toolkit-external-skills.json"
 RESERVED = re.compile(r"^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)", re.I)
+PYTHON_BYTECODE_PATH = re.compile(
+    r"((?:[^/]+/)*)__pycache__/([^/]+)\.(?:cpython-[0-9]{2,}|pypy[0-9]{2,})(?:\.opt-[12])?\.pyc"
+)
 
 
 class ImportError(ValueError):
@@ -237,6 +240,21 @@ def load_receipt(root: Path, boundary: Path) -> dict:
     return data
 
 
+def matches_installed_files(current: dict[str, str], recorded: dict[str, str]) -> bool:
+    """Allow generated Python bytecode beside unchanged, receipt-owned source files."""
+    if any(current.get(path) != digest for path, digest in recorded.items()):
+        return False
+    extra_paths = current.keys() - recorded.keys()
+    caches = set()
+    for path in extra_paths:
+        match = PYTHON_BYTECODE_PATH.fullmatch(path)
+        if match is not None:
+            parent, module = match.groups()
+            if f"{parent}{module}.py" in recorded:
+                caches.update((path, f"{parent}__pycache__/"))
+    return extra_paths <= caches
+
+
 def targets(entry: dict, tools: set[str], home: Path) -> list[Path]:
     return [home / f".{tool}" / "skills" for tool in sorted(set(entry["tools"]) & tools & TOOLS)]
 
@@ -253,9 +271,9 @@ def install_skill(entry: dict, source: Path, root: Path, boundary: Path) -> str:
     if current is not None:
         if previous is None:
             raise ImportError(f"Unmanaged skill {entry['name']} already exists; preserved existing content.")
-        if current != previous["files"]:
+        if not matches_installed_files(current, previous["files"]):
             raise ImportError(f"Locally modified skill {entry['name']}; preserved existing content.")
-        if current == files and previous == desired:
+        if previous == desired:
             return "unchanged"
     root.mkdir(parents=True, exist_ok=True)
     # A sibling staging directory keeps every rename on the same filesystem.
@@ -315,7 +333,7 @@ def preflight(entries: list[dict], tools: set[str], *, home: Path | None = None)
                 previous = receipt["skills"].get(entry["name"])
                 if previous is None:
                     raise ImportError(f"Unmanaged skill {entry['name']} already exists; move or back it up before importing. Existing content preserved.")
-                if tree_hashes(destination) != previous["files"]:
+                if not matches_installed_files(tree_hashes(destination), previous["files"]):
                     raise ImportError(f"Locally modified skill {entry['name']}; back up or reconcile it before importing. Existing content preserved.")
 
 

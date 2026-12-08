@@ -6,6 +6,7 @@ import io
 import importlib.util
 import json
 import os
+import py_compile
 import subprocess
 import sys
 import tempfile
@@ -134,6 +135,46 @@ class ExternalSkillTests(unittest.TestCase):
         self.assertEqual("# Updated\n", (self.target / "SKILL.md").read_text())
         data = json.loads((self.skill_root / imports.RECEIPT).read_text())
         self.assertEqual("b" * 40, data["skills"]["sample"]["revision"])
+
+    def test_generated_bytecode_allows_resync_but_local_edits_are_preserved(self) -> None:
+        self.run_import()
+        helper = self.target / "scripts" / "helper.py"
+        with mock.patch.object(sys, "pycache_prefix", None):
+            cache = Path(py_compile.compile(str(helper), doraise=True, optimize=0))
+        previous_cache = cache.with_name("helper.cpython-311.opt-2.pyc")
+        py_compile.compile(str(helper), cfile=str(previous_cache), doraise=True, optimize=2)
+        receipt = self.skill_root / imports.RECEIPT
+        original_receipt = receipt.read_bytes()
+        self.run_import()
+        self.assertEqual(original_receipt, receipt.read_bytes())
+        self.assertTrue(cache.is_file())
+
+        updated = {**self.entry, "revision": "b" * 40}
+        unrelated_files = (
+            "notes.txt",
+            "helper.backup.pyc",
+            "helper..pyc",
+            "helper.cpython-311.opt-9.pyc",
+            "unowned.cpython-311.pyc",
+        )
+        for name in unrelated_files:
+            with self.subTest(name=name):
+                extra = cache.with_name(name)
+                extra.write_bytes(cache.read_bytes())
+                with self.assertRaisesRegex(imports.ImportError, "Locally modified"):
+                    self.run_import([updated])
+                self.assertTrue(extra.is_file())
+                extra.unlink()
+
+        helper.write_text("# Local edit\n")
+        with self.assertRaisesRegex(imports.ImportError, "Locally modified"):
+            self.run_import([updated])
+        self.assertEqual("# Local edit\n", helper.read_text())
+
+        helper.write_bytes((self.source / "scripts" / "helper.py").read_bytes())
+        self.run_import([updated])
+        self.assertFalse(cache.parent.exists())
+        self.assertEqual("b" * 40, json.loads(receipt.read_bytes())["skills"]["sample"]["revision"])
 
     def test_unmanaged_conflict_even_identical_prevents_fetch_and_adoption(self) -> None:
         self.target.mkdir(parents=True)

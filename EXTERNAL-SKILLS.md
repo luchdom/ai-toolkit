@@ -47,7 +47,7 @@ Exclusions take effect on future syncs. Use the removal steps below to remove an
 
 ## Ownership, conflicts, and recovery
 
-Sync records each import's source and file hashes in `.ai-toolkit-external-skills.json` beside the installed directories. It replaces an existing directory only if it recognizes the import and the installed files match the recorded hashes. These checks also apply when toolkit sync uses `--force`.
+Sync records each import's source and file hashes in `.ai-toolkit-external-skills.json` beside the installed directories. It replaces an existing directory only if it recognizes the import and the installed files match the recorded hashes. Generated files in `__pycache__` are allowed when the filename matches a standard CPython or PyPy cache for an unchanged source file listed in the receipt. These checks also apply when toolkit sync uses `--force`.
 
 - **Resolve a conflict.** Inspect and back up the exact unmanaged or modified skill before moving it out of the agent's skill directories.
 - **Roll back an update.** Verify the installed import matches its receipt, restore the previous pin, then apply it using the sync command in the manifest header.

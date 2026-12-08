@@ -115,6 +115,17 @@ revision = "952435f63acece7d2fcb4b4d3c1786c1c43603e0"
 tools = ["codex", "claude"]
 license_files = ["LICENSE"]
 
+# --- nextlevelbuilder/ui-ux-pro-max-skill ---
+
+[[skills]]
+name = "ui-ux-pro-max"
+# Generate design systems and search UI patterns, accessibility guidance, and stack recommendations.
+repo = "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git"
+path = ".claude/skills/ui-ux-pro-max"
+revision = "a3cceff753ff78e86908584bf1c36e4fbfb4365b"
+tools = ["codex", "claude"]
+license_files = ["LICENSE"]
+
 # --- heydamir/unslop ---
 
 [[skills]]
