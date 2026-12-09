@@ -9,6 +9,11 @@ Use the entry and stopping point the user requested.
 | Fix a problem | Use Goal to Delivery for scoped working-tree changes and local checks. |
 | Fix a problem and open a pull request | Use Goal to Delivery, complete the required checks, and stop at the pull request. |
 | Run Goal to Delivery | Use [Goal to Delivery](../../skills/goal-to-delivery/SKILL.md) for one selected goal. |
+| Assess requirements or readiness for a PR, Linear issue, or technical document | Use [QA Review](../../skills/qa-review/SKILL.md). |
+| Evaluate existing PR comments or decide what to do about a finding | Use [Eval Comments](../../skills/eval-comments/SKILL.md) for threads and [Issue Verdict](../../skills/issue-verdict/SKILL.md) for a specific concern. |
+| Explain technical work | Use [Tech Summary](../../skills/tech-summary/SKILL.md). |
+| Prepare content for a shared audience | Use [Publish-Ready Communications](../../skills/publish-ready-communications/SKILL.md) with the destination's writing rules. |
+| Decide which session learnings to keep | Use [Session Learning Review](../../skills/session-learning-review/SKILL.md). |
 
 The [stage order](../../skills/spec-driven-delivery/references/delivery-stages.md) defines the prerequisites. Follow the repository's commands and stricter rules. Protect unrelated changes.
 

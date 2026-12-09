@@ -1,0 +1,4 @@
+interface:
+  display_name: "Publish-Ready Communications"
+  short_description: "Make shared technical content self-contained"
+  default_prompt: "Use $publish-ready-communications to prepare this draft for its intended readers with standalone context and accessible evidence."

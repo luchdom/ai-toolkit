@@ -1,0 +1,4 @@
+interface:
+  display_name: "QA Review"
+  short_description: "Assess requirements, evidence, and readiness"
+  default_prompt: "Use $qa-review to assess this PR, Linear issue, or technical document against its requirements and current evidence."
