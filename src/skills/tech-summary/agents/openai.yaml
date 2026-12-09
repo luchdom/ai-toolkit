@@ -1,0 +1,4 @@
+interface:
+  display_name: "Technical Summary"
+  short_description: "Explain technical work with source links and diagrams"
+  default_prompt: "Use $tech-summary to explain this technical work in plain English and show the flow with a source-backed Mermaid diagram if it helps."

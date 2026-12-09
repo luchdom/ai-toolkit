@@ -20,6 +20,12 @@ An external runner can call an agent or pass one verified assignment to Goal to 
 
 Use [`$refine`](src/skills/refine/SKILL.md) to pressure-test a goal or decision before planning delivery. Use the [Twelve-Factor guide](docs/twelve-factor-for-agentic-development.md) for engineering decisions and review.
 
+## Review and explain work
+
+- Use [QA Review](src/skills/qa-review/SKILL.md) to assess a PR, Linear issue, Notion wiki page, or repo document. Use [Eval Comments](src/skills/eval-comments/SKILL.md) for existing PR threads and [Issue Verdict](src/skills/issue-verdict/SKILL.md) for a specific concern.
+- Use [Tech Summary](src/skills/tech-summary/SKILL.md) to explain how work fits together and [Publish-Ready Communications](src/skills/publish-ready-communications/SKILL.md) to prepare content for a shared audience.
+- Use [Session Learning Review](src/skills/session-learning-review/SKILL.md) to decide what belongs in repository docs, a Notion wiki, a skill, or a Linear follow-up.
+
 ## Art-directed sites
 
 Use [`$art-directed-site`](src/skills/art-directed-site/SKILL.md) to turn project content and design references into a scrollable desktop and mobile preview. For example, “Use our product photos and these two Awwwards references. Show two directions with our exact headline. Once I choose, prototype the transition into the product demo.”

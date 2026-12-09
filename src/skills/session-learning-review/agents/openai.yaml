@@ -1,0 +1,4 @@
+interface:
+  display_name: "Session Learning Review"
+  short_description: "Route reusable findings to the right owner"
+  default_prompt: "Use $session-learning-review to identify verified learnings and recommend a repository doc, Notion wiki, skill update, or Linear follow-up."
