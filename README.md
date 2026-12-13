@@ -24,6 +24,7 @@ Use [`$refine`](src/skills/refine/SKILL.md) to pressure-test a goal or decision 
 
 - Use [QA Review](src/skills/qa-review/SKILL.md) to assess a PR, Linear issue, Notion wiki page, or repo document. Use [Eval Comments](src/skills/eval-comments/SKILL.md) for existing PR threads and [Issue Verdict](src/skills/issue-verdict/SKILL.md) for a specific concern.
 - Use [Tech Summary](src/skills/tech-summary/SKILL.md) to explain how work fits together and [Publish-Ready Communications](src/skills/publish-ready-communications/SKILL.md) to prepare content for a shared audience.
+- Use [Web Production Check](src/skills/web-production-check/SKILL.md) before or after a site or web app goes live. It checks the domain, search visibility, speed, analytics, accessibility, security, and operations.
 - Use [Session Learning Review](src/skills/session-learning-review/SKILL.md) to decide what belongs in repository docs, a Notion wiki, a skill, or a Linear follow-up.
 
 ## Art-directed sites

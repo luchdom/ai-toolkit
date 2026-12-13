@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web Production Check"
+  short_description: "Check a site or web app before it goes live"
+  default_prompt: "Use $web-production-check to check this site or web app for launch readiness and report what passes, what fails, and what the owner must confirm."
