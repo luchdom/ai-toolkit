@@ -193,7 +193,7 @@ name = "stripe-best-practices"
 # Choose and implement Stripe APIs for payments, billing, and Connect.
 repo = "https://github.com/stripe/ai.git"
 path = "skills/stripe-best-practices"
-revision = "1e24cf59cb0dd78df298afc3b7d372e5a5055ece"
+revision = "ddbb32594e7eddc992b49cd610ba1d63b6ce8dd0"
 tools = ["codex", "claude"]
 
 [[skills]]
@@ -201,7 +201,7 @@ name = "stripe-directory"
 # Find providers and verify how to pay, book, donate, or integrate with them.
 repo = "https://github.com/stripe/ai.git"
 path = "skills/stripe-directory"
-revision = "1e24cf59cb0dd78df298afc3b7d372e5a5055ece"
+revision = "ddbb32594e7eddc992b49cd610ba1d63b6ce8dd0"
 tools = ["codex", "claude"]
 
 [[skills]]
@@ -209,9 +209,10 @@ name = "stripe-projects"
 # Provision infrastructure and third-party services through Stripe Projects.
 repo = "https://github.com/stripe/ai.git"
 path = "skills/stripe-projects"
-revision = "1e24cf59cb0dd78df298afc3b7d372e5a5055ece"
+revision = "ddbb32594e7eddc992b49cd610ba1d63b6ce8dd0"
 tools = ["codex", "claude"]
 
+# upgrade-stripe was removed upstream after this pin; keep the last revision that has it.
 [[skills]]
 name = "upgrade-stripe"
 # Upgrade Stripe API versions, webhooks, and SDKs.
