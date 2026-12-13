@@ -20,9 +20,13 @@ from scripts.path_safety import (
 
 class PathSafetyTests(RepositoryTestCase):
     def test_canonical_provider_and_allocator_keys_are_distinct(self) -> None:
-        self.assertEqual(validate_provider_key("linear", "SAAS-123"), "SAAS-123")
+        for key in ("SAAS-123", "LUCH-180"):
+            with self.subTest(key=key):
+                self.assertEqual(validate_provider_key("linear", key), key)
         self.assertEqual(validate_local_key("001"), "001")
-        for invalid in ("SAAS-0", "saas-1", "001", "SAAS-01"):
+        for invalid in (
+            "SAAS-0", "saas-1", "001", "SAAS-01", "LUCH-01", "luch-1", "OTHER-1", "../LUCH-1",
+        ):
             with self.subTest(invalid=invalid), self.assertRaises(ValidationError):
                 validate_provider_key("linear", invalid)
         for invalid in ("1", "01", "SAAS-123", "001x"):

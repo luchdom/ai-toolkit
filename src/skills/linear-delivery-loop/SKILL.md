@@ -11,6 +11,8 @@ Use Linear as the autonomous queue. Run [Goal to Delivery](../goal-to-delivery/S
 
 Read `.ai/loop.json` from the target repository and compare it with [project-config.example.json](./references/project-config.example.json). Stop without mutation if the file is missing, invalid, or disabled. Follow repository rules and the [shared delivery workflow](../../tool-instructions/shared/delivery-workflow.md). Keep API keys and notification topics private.
 
+Use the Linear access the session already has: Linear MCP tools, then the `linear` app in Executor (`tools.linear.mcp.*`), then a Linear CLI. Stop without mutation if none is available.
+
 The normal state mapping is Backlog for eligible intake, In Progress for the single active issue, and Done only after the configured completion boundary.
 
 ## Acquire the run lease
