@@ -25,6 +25,7 @@ Best practices (must follow):
 
 - TypeScript-first: avoid `any`, prefer explicit types, strong props typing, predictable state.
 - Follow repo conventions for folders, naming, exports, and shared components.
+- Put persistent navigation, the sidebar, and the top bar in the closest shared signed-in layout. Render sibling pages in its content outlet and scope loading, empty, and error states to that outlet. Follow the [shared layout guidance](../skills/project-docs/references/working-design-system.md#share-layouts-and-page-structure).
 - Use MUI theme consistently; avoid one-off styling that conflicts with the design system.
 - Build accessible UI: semantic structure, labels, keyboard navigation, focus management, aria where needed.
 - UX states: loading/error/empty/success states must be handled cleanly.

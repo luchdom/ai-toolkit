@@ -27,6 +27,7 @@ Required workflow:
 Implementation preferences:
 
 - Prefer theme-independent layouts and repo-local includes for highly customizable vCard or portfolio sites.
+- Reuse layouts and includes for shared navigation, headers, footers and page structure. Follow the [shared layout guidance](../skills/project-docs/references/working-design-system.md#share-layouts-and-page-structure) for the site's routing model.
 - Prefer `_data/profile.yml` for personal-site content that users will edit often.
 - Keep optional data optional in Liquid with clear guards.
 - Prefer simple Sass/CSS and static assets over heavy JavaScript.

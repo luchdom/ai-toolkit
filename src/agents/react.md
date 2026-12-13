@@ -20,6 +20,7 @@ Best practices (must follow):
 - Prefer functional components and idiomatic hooks-based patterns.
 - Follow repo conventions for folders, naming, exports, state management, styling, and shared components.
 - Prefer existing repo components, abstractions, and design-system patterns before creating new ones.
+- Render repeated navigation and page structure once in a shared route layout. Keep loading and error boundaries around the content that changes. Follow the [shared layout guidance](../skills/project-docs/references/working-design-system.md#share-layouts-and-page-structure).
 - If the repo uses MUI, follow the theme and component patterns consistently.
 - If the repo uses shadcn, prefer existing registry components and local abstractions before inventing new UI.
 - Build accessible UI: semantics, labels, keyboard behavior, focus management, and appropriate aria usage.

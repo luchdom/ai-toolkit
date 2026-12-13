@@ -8,6 +8,13 @@ For a project with a UI, pair the written design system with a runnable catalogu
 2. Within authorized frontend implementation, add missing components and variants to the shared UI source. Show the core shared components the page needs in the runnable catalogue with their relevant variants and states.
 3. Compose the page with the same component implementations and tokens shown in the catalogue.
 
+## Share layouts and page structure
+
+- Use the closest layout shared by related pages for persistent controls such as the sidebar, top bar, and account menu. In an authenticated app, put those controls in the signed-in layout and render each page in its content outlet. Use the framework's route groups, nested layouts, or equivalent. For static sites, use shared layouts and includes.
+- Reuse shared components for repeated page structure, such as list headers, form fields, and status feedback. Place loading, error, and empty states beside the content they describe. Keep the layout and its navigation interactive while a new page loads.
+- Keep state in the closest component that needs it. Put a draft above the page outlet when the user should be able to visit another page and return to it. Reset private state when its authenticated account or workspace changes. Keep server authorization on each protected page, data read and action.
+- Verify the pattern by navigating between sibling pages under a slow response. Check that the shared controls stay mounted, loading stays inside the content area, and a draft survives when the intended workflow requires it.
+
 ## Choose the natural home
 
 | Project shape | Preferred approach | Example home to adapt |

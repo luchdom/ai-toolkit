@@ -95,7 +95,22 @@ Verify the registration after login:
 codex mcp get linear
 ```
 
-The Linear entry in the [import manifest](external-skills.toml) provides workflow instructions. The server supplies issue access. Older installed skill instructions may mention `rmcp_client` or `codex --enable rmcp_client`. Treat those as version-specific guidance and check the current agent documentation before changing feature settings.
+Before adding a server in Claude Code or Codex, look for Linear access that already exists, in this order:
+
+1. Linear MCP tools in the current session, from a direct registration or a connector.
+2. The `linear` app in Executor. Its tools appear as `tools.linear.mcp.*` in `executor search "linear"`.
+3. A Linear CLI on `PATH`, when one is installed.
+
+Register a separate server only when none of these is available. For Claude Code, use user scope so every project can reach it, then run `/mcp`, select `linear`, and complete the browser login:
+
+```text
+claude mcp add --transport http --scope user linear https://mcp.linear.app/mcp
+claude mcp get linear
+```
+
+The imported `linear` skill's own setup step shows only the Codex commands. Follow the order above instead.
+
+The Linear entry in the [import manifest](external-skills.toml) provides workflow instructions for Codex and Claude Code. The server supplies issue access. Older installed skill instructions may mention `rmcp_client` or `codex --enable rmcp_client`. Treat those as version-specific guidance and check the current agent documentation before changing feature settings.
 
 ## Recovery
 

@@ -37,6 +37,8 @@ Before building frontend pages, establish a written design system and a runnable
 
 Show the components the project uses, such as data tables, form labels, buttons, badges, text fields, selects, cards, tabs, and dialogs. Demonstrate relevant variants and states, typography, tokens, and responsive behavior. Exercise interactive controls with pointer and keyboard input. Fixtures can use synthetic data and local state.
 
+Put shared navigation and page structure in common layouts. In signed-in apps, keep the sidebar and top bar mounted while loading or error feedback appears inside the page content. Record which state should survive navigation and what resets it. [Shared layout guidance](../src/skills/project-docs/references/working-design-system.md#share-layouts-and-page-structure)
+
 The design-system document records the actual source path, local URL, startup command, access boundary, and observed browser checks. Build or refine the catalogue within authorized UI implementation. During docs-only work, record the proposal and remaining implementation. See [the working design-system guide](../src/skills/project-docs/references/working-design-system.md).
 
 ## Placement
