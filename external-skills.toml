@@ -240,3 +240,14 @@ repo = "https://github.com/humanlayer/skills.git"
 path = "plugins/show-me/skills/show-me"
 revision = "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329"
 tools = ["codex", "claude"]
+
+# --- mvanhorn/last30days-skill (v4.10.0) ---
+
+[[skills]]
+name = "last30days"
+# Research what people said about a topic in the last 30 days across social sources and the web.
+repo = "https://github.com/mvanhorn/last30days-skill.git"
+path = "skills/last30days"
+revision = "392dc4f4fb2b1a7ff8286b4481f17276a07f262b"
+tools = ["codex", "claude"]
+license_files = ["LICENSE"]
