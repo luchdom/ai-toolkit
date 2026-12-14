@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unslop pt-BR"
+  short_description: "Corta vícios de texto de IA em português"
+  default_prompt: "Use $unslop-pt-br para revisar este texto em português e cortar os vícios de IA."
