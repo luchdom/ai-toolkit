@@ -1,0 +1,4 @@
+interface:
+  display_name: "Humanizer pt-BR"
+  short_description: "Reescreve texto em português que soa como IA"
+  default_prompt: "Use $humanizer-pt-br para reescrever este texto em português sem a cara de IA, mantendo o que ele diz."
