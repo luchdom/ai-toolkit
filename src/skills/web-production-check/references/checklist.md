@@ -53,9 +53,22 @@ curl --max-time 20 -sS 'https://www.googleapis.com/pagespeedonline/v5/runPagespe
 
 ## Analytics and consent
 
-- Analytics is installed on every page and receives real visits. Key actions, such as a form sent, sign-up, or purchase, are tracked as events or conversions. (`Owner check` for the dashboard.)
-- Cookie consent matches the law where the visitors are, such as LGPD in Brazil or GDPR in the EU. Non-essential tags wait for consent.
+- Name every analytics, ad, and session-recording tag the site loads, such as Google Analytics, Google Tag Manager, PostHog, Plausible, Meta Pixel, Microsoft Clarity, or Hotjar. Check each page template, including secondary pages and the 404 page. A site with no analytics is a `Fail` unless the owner chose to run without it.
+- Analytics receives real visits from the production host. (`Owner check` for the dashboard: a visit you make appears in the live or real-time view.)
+- Key actions are tracked as events or conversions: a form sent, sign-up, or purchase, and clicks on links that leave the site to convert, such as WhatsApp, `tel:`, `mailto:`, booking, or store links. Those links leave no visit to measure afterward.
+- Campaign links keep their attribution. Open the home page with `?utm_source=test&utm_medium=test&utm_campaign=test` and confirm the landing event carries the UTM values and the referrer.
+- Consent matches the law where the visitors are, such as LGPD in Brazil or GDPR and ePrivacy in the EU. Choose one of these setups and verify it in a fresh browser profile before you click anything:
+  - **Consent banner:** no analytics or ad requests, cookies, or storage entries before consent. Rejecting is as easy as accepting, the choice is remembered, and the visitor can change it later.
+  - **Cookieless analytics:** no identifying cookies or persistent storage, no ad tags, and no cross-site tracking. Ad pixels such as Meta Pixel and Google Ads always need consent under GDPR, and in practice under LGPD.
+- The privacy policy names the analytics and ad tools, what they collect, why, and who processes the data. It doesn't contradict the page. A policy that says "no tracking" while tags load is a `Fail`.
 - A privacy policy and, where relevant, terms of use are linked from every page.
+
+```sh
+curl --max-time 20 -sS https://example.com/ | grep -ioE 'googletagmanager|gtag\(|google-analytics|posthog|plausible|umami|connect\.facebook\.net|fbq\(|clarity\.ms|hotjar|cookiebot|onetrust' | sort | uniq -c
+curl --max-time 20 -sSI https://example.com/ | grep -i '^set-cookie'
+```
+
+In the browser, open a fresh profile without accepting anything. List the network requests to analytics hosts, `document.cookie`, and `localStorage` keys. Then click a tracked link or button and confirm that the event request is sent with the expected name and properties.
 
 ## Accessibility
 
