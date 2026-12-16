@@ -18,6 +18,12 @@ One-line CLI commands without shell-specific syntax work in both PowerShell and 
 
 ## CLI Tools and Runtimes
 
+### Modern Web Guidance
+
+The [web instructions](src/tool-instructions/shared/modern-web.md) include search and retrieval examples for Node.js 22 or newer. Sync installs the skill and guides for Codex and Claude. The first CLI run may download the npm package. Update the CLI version alongside the [skill revision](external-skills.toml).
+
+Pass `--telemetry=false` on each command. To disable [telemetry](https://github.com/GoogleChrome/modern-web-guidance#telemetry--privacy) for all local runs, set `"telemetry": false` in the JSON object in `~/.mwgrc`. Preserve any other settings.
+
 ### Markdownlint CLI2
 
 Use [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2) to check Markdown written by agents. Node.js 22 or newer is required for the pinned version. These commands work in macOS zsh and Windows PowerShell:

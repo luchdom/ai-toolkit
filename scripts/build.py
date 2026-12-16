@@ -21,6 +21,7 @@ SHARED_DELIVERY_FILES = (
     "artifact-contract.md",
     "completion-boundaries.md",
     "delivery-workflow.md",
+    "modern-web.md",
     TWELVE_FACTOR_GUIDE.name,
     "worktrees.md",
 )

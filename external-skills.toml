@@ -14,6 +14,17 @@
 # Normal toolkit sync includes the matching entries. Add --skip-external to scripts/sync.py to skip them for one run.
 version = 1
 
+# --- GoogleChrome/modern-web-guidance (v1.0.5) ---
+
+[[skills]]
+name = "modern-web-guidance"
+# Look up native web features, accessibility patterns and browser support.
+repo = "https://github.com/GoogleChrome/modern-web-guidance.git"
+path = "skills/modern-web-guidance"
+revision = "f86bda736bdb4cf7391e097b74adb0c2c8b700d0"
+tools = ["codex", "claude"]
+license_files = ["LICENSE"]
+
 # --- ChromeDevTools/chrome-devtools-mcp (v1.15.0) ---
 
 [[skills]]

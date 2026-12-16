@@ -7,5 +7,7 @@ Before substantial planning or implementation, follow the docs links in the proj
 
 For UI work, follow the working design-system guide in `$project-docs`. Verify the shared components in the runnable catalogue before composing pages. For a docs-only task, record the catalogue proposal.
 
+Before implementing web UI or client-side behavior, follow `tool-instructions/shared/modern-web.md` in the active tool's home. Use the `modern-web-guidance` skill for relevant browser features. Skip copy-only edits, renames and tooling changes.
+
 Keep the root docs map and existing tool links current when editing docs. Record the catalogue source, URL, startup command, and access rules where they apply.
 <!-- AI-TOOLKIT-PROJECT-DOCS:END -->

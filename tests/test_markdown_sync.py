@@ -119,6 +119,10 @@ class DeliveryRoutingSyncTests(unittest.TestCase):
 
                 content = instructions.read_text(encoding="utf-8")
                 policy = tool_home / "tool-instructions/shared/worktrees.md"
+                self.assertIn("tool-instructions/shared/modern-web.md", content)
+                web = (tool_home / "tool-instructions/shared/modern-web.md").read_text(encoding="utf-8")
+                self.assertIn("`modern-web-guidance`", web)
+                self.assertIn("--telemetry=false", web)
                 self.assertTrue(content.startswith("# Personal rules\n\n"))
                 self.assertIn("# More personal rules\n", content)
                 self.assertIn(f"(<{policy.as_posix()}>)", content)
