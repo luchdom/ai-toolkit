@@ -9,5 +9,7 @@ For UI work, follow the working design-system guide in `$project-docs`. Verify t
 
 Before implementing web UI or client-side behavior, follow `tool-instructions/shared/modern-web.md` in the active tool's home. Use the `modern-web-guidance` skill for relevant browser features. Skip copy-only edits, renames and tooling changes.
 
+When adding or changing a user-facing flow, follow `tool-instructions/shared/product-analytics.md` in the active tool's home. Tag every call to action, send the main object's context with each event, and confirm the events in the analytics tool after deploy.
+
 Keep the root docs map and existing tool links current when editing docs. Record the catalogue source, URL, startup command, and access rules where they apply.
 <!-- AI-TOOLKIT-PROJECT-DOCS:END -->

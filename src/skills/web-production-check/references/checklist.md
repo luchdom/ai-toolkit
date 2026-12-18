@@ -70,6 +70,8 @@ curl --max-time 20 -sSI https://example.com/ | grep -i '^set-cookie'
 
 In the browser, open a fresh profile without accepting anything. List the network requests to analytics hosts, `document.cookie`, and `localStorage` keys. Then click a tracked link or button and confirm that the event request is sent with the expected name and properties.
 
+For a product or app, also check the tracking contract in the toolkit's `tool-instructions/shared/product-analytics.md`: every call to action and journey start is tagged, events inside the main object carry its context, and the server validates every property against an allowlist.
+
 ## Accessibility
 
 - The page declares its language with `<html lang>`.

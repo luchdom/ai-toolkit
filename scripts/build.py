@@ -22,6 +22,7 @@ SHARED_DELIVERY_FILES = (
     "completion-boundaries.md",
     "delivery-workflow.md",
     "modern-web.md",
+    "product-analytics.md",
     TWELVE_FACTOR_GUIDE.name,
     "worktrees.md",
 )
