@@ -2,6 +2,8 @@
 
 When you build or change a user-facing flow, check its analytics tracking in the same change. This covers new screens, buttons, links, forms, and journey steps. Skip copy-only edits, renames, tooling, and server-only work. Read the project's analytics doc first and follow its event names and conventions.
 
+For PostHog, use `$posthog` to load the relevant official skill before implementing or verifying event tracking.
+
 ## Track calls to action and every journey start
 
 - Tag every call to action that starts or advances a journey. Use one click event, such as `cta_clicked`, with a stable `cta` name from a fixed list and the screen where the button sits. A button whose success already sends its own event can skip the click event.
