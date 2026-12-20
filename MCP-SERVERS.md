@@ -52,11 +52,13 @@ args = ["@playwright/mcp@latest"]
 
 ### PostHog
 
-Use the [PostHog MCP server or AI plugin](https://github.com/PostHog/ai-plugin) when remote product tools or the [hosted skills store](https://posthog.com/docs/prompt-management/skills-store) are needed. Prefer the [CLI](EXTERNAL-TOOLS.md#posthog-cli) for local command workflows.
+Use the [PostHog MCP server](https://posthog.com/docs/model-context-protocol) for remote product tools and the official agent skills. Follow the client setup guide for [Codex](https://posthog.com/docs/model-context-protocol/codex) or [Claude Code](https://posthog.com/docs/model-context-protocol/claude-code), or use the [PostHog AI plugin](https://github.com/PostHog/ai-plugin) to connect. Prefer the [CLI](EXTERNAL-TOOLS.md#posthog-cli) for local command workflows.
 
-The hosted skills store keeps versioned Agent Skills-style `SKILL.md` bodies and optional bundled files in PostHog Prompt Management. Its remote workflow uses tools such as `skill-list`, `skill-get`, `skill-file-get`, `skill-create`, and `skill-update`; the native plugin supplies a `skills-store` bridge. This is separate from the Git-directory imports selected in `external-skills.toml`.
+Toolkit sync installs the [PostHog skill](src/skills/posthog/SKILL.md) in Codex and Claude Code. It searches with `learn -s "<task keywords>"` and loads the matching `posthog:` skill from the server. The [official catalog](https://github.com/PostHog/posthog/releases/tag/agent-skills-latest) covers product guidance such as event tracking, feature flags, experiments, dashboards, and AI observability.
 
-For a self-hosted instance, set the supported endpoint before configuring the plugin. Windows PowerShell:
+The [PostHog Skills Store](https://posthog.com/docs/skills) also hosts versioned team skills and bundled files. Load project skills from the `project:` catalog and manage them with the `skill-*` tools when requested.
+
+For a self-hosted instance, configure the MCP server URL in the client. The Claude Code plugin reads `POSTHOG_MCP_URL` from the environment. Windows PowerShell:
 
 ```powershell
 $env:POSTHOG_MCP_URL = "https://mcp.your-posthog-instance.com/mcp"
@@ -68,7 +70,7 @@ macOS / zsh:
 export POSTHOG_MCP_URL="https://mcp.your-posthog-instance.com/mcp"
 ```
 
-Use the official authentication flow. Do not store tokens in the endpoint example or commit environment files.
+For Codex, use the self-hosted URL in its local MCP configuration. Use the official authentication flow. Keep credentials in the client's authentication storage.
 
 ### Linear
 

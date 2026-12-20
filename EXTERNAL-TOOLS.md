@@ -339,7 +339,7 @@ posthog-cli login
 posthog-cli --help
 ```
 
-Follow [MCP Servers](MCP-SERVERS.md#posthog) for the remote skills store.
+Follow [MCP Servers](MCP-SERVERS.md#posthog) and the [PostHog skill](src/skills/posthog/SKILL.md) to load the official product skills and access the hosted skills store.
 
 ### Stripe CLI Sandbox
 
